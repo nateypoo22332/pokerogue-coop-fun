@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-x-tUI_xm.js";function initGlobalScene(e){t=e}var t;function init_global_scene(){return(init_global_scene=e((()=>{})))()}export{initGlobalScene as n,init_global_scene as r,t};

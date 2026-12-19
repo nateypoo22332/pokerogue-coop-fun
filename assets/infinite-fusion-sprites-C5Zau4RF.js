@@ -1,0 +1,1 @@
+import{d as e,l as t}from"./infinite-fusion-sprites-frVQ-_KN.js";t();export{e as restoreFusionFolder};

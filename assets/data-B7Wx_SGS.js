@@ -1,0 +1,1 @@
+import{a as e,o as t}from"./data-zssue019.js";t();export{e as getDataTypeKey};

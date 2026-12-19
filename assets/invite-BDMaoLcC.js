@@ -1,0 +1,1 @@
+import{r as e,s as t}from"./invite-CUpOU-MW.js";e();export{t as takeInviteFromAddress};

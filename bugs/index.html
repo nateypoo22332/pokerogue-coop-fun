@@ -1,0 +1,28 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 pokerogue-coop contributors
+
+SPDX-License-Identifier: AGPL-3.0-only
+-->
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<!-- The bug board (D56): its own scripts and the board's address only; nothing a player writes can load or run anything -->
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:* ws://localhost:*; object-src 'none'; base-uri 'none'; form-action 'none'" />
+	<meta name="referrer" content="no-referrer" />
+	<meta name="robots" content="noindex" />
+	<title>Bug reports · PokéRogue Co-op</title>
+	<link rel="icon" type="image/png" href="../logo512.png" />
+  <script type="module" crossorigin src="../assets/bugs-CDAHv3l1.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/rolldown-runtime-x-tUI_xm.js">
+  <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-CaFRZrTm.js">
+  <link rel="modulepreload" crossorigin href="../assets/coop-log-CSguPLsp.js">
+  <link rel="modulepreload" crossorigin href="../assets/relay-url-Buwkx87a.js">
+  <link rel="stylesheet" crossorigin href="../assets/bugs-DtFsyPAQ.css">
+</head>
+<body>
+	<main id="board" tabindex="-1"></main>
+	<noscript>The bug reports need JavaScript.</noscript>
+</body>
+</html>
