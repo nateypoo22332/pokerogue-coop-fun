@@ -380,10 +380,7 @@ describe("Co-op: who owns, controls and decides (D7, D9, D10)", () => {
       expect(playError).toHaveBeenCalled();
       expect(showText).toHaveBeenCalledWith(
         notYourPokemonText(party[G1]),
-        undefined,
-        expect.any(Function),
-        undefined,
-        true,
+        { callback: expect.any(Function), prompt: true },
       );
     });
   });

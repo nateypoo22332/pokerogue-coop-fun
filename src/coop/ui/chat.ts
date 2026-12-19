@@ -510,6 +510,9 @@ export function startChat(link: CoopLink, mine: string): void {
   }
   stopChat();
   parts ??= build();
+  if (!parts.root.isConnected || parts.root.ownerDocument !== document) {
+    document.body.append(parts.root);
+  }
   parts.log.replaceChildren();
   parts.toasts.replaceChildren();
   parts.input.value = "";
