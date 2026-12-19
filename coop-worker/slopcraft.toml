@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 pokerogue-coop contributors
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# The co-op relay on Cloudflare Workers (docs/coop/HOSTING.md, "A free website").
+name = "slopcraft-coop-relay"
+main = "src/worker.ts"
+workers_dev = true
+compatibility_date = "2026-10-01"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+# The matchmaking queue (D37)
+[[durable_objects.bindings]]
+name = "MATCH"
+class_name = "Matchmaker"
+
+# The players-online count of the title screen (D46): how many players are connected, nothing else
+[[durable_objects.bindings]]
+name = "ONLINE"
+class_name = "Online"
+
+# The bug board (D56): reports, replies and the players' logs, in a D1 database only the owner's Cloudflare login reads in
+# full (`wrangler d1 execute pokerogue-coop-bugs --remote`); the Worker shows only reports and replies
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Matchmaker"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["Online"]
+
+[[migrations]]
+tag = "v4"
+new_sqlite_classes = ["Bugs"]
+
+# The bug board moved to D1 (its reports copied over first)
+[[migrations]]
+tag = "v5"
+deleted_classes = ["Bugs"]
+
+[vars]
+# The address of the game's pages, as the browser sends it in `Origin` (no path, no trailing slash).
+# Several: a comma list. "*": any page may use this relay.
+ALLOWED_ORIGINS = "https://nateypoo22332.github.io"
+HOLD_MS = "60000"
+IDLE_ROOM_MS = "1800000"

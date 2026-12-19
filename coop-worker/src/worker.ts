@@ -142,6 +142,9 @@ export default {
       });
     }
     if (path === `${RELAY_PATH}/bugs` || path.startsWith(`${RELAY_PATH}/bugs/`)) {
+      if (!env.BUGS_DB) {
+        return new Response("Bug reporting disabled", { status: 404 });
+      }
       // The bug board (D56): its public side only; logs and moderation are the database owner's, not the web's
       return await handleBugRequest(request, new BugBoard(d1Sql(env.BUGS_DB)), {
         ip: normalizeIp(request.headers.get("cf-connecting-ip") ?? "unknown"),
