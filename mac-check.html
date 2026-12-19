@@ -1,0 +1,18 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><title>Slopcraft Mac check</title>
+<body style="background:#064b48;color:white;font:24px/1.5 system-ui;padding:4%">
+<h1 style="font-size:32px">Slopcraft Mac check</h1>
+<div>Page loaded</div><div id="js">JavaScript has not started</div>
+<div id="data">Game files: waiting</div><div id="gl">Graphics: waiting</div>
+<div id="draw"></div>
+<script>
+var el=function(id){return document.getElementById(id)};
+el('js').textContent='JavaScript: OK';
+fetch('./asset-manifest.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){return fetch(m.js,{cache:'no-store'})}).then(function(r){el('data').textContent='Game script: HTTP '+r.status}).catch(function(){el('data').textContent='Game files: failed'});
+function graphics(){
+var c=document.createElement('canvas');c.width=90;c.height=45;
+var g=c.getContext('webgl');
+el('gl').textContent=g?'WebGL: available. Look for a yellow rectangle below.':'WebGL: unavailable';
+if(g){g.clearColor(1,.85,0,1);g.clear(g.COLOR_BUFFER_BIT);el('draw').appendChild(c)}
+}
+setTimeout(graphics,1500);
+</script></body></html>
